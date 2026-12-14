@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>How Computers Learned to Talk: The Story of Networking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <style>
   /* ---------- 1. COLOURS (change these to restyle the whole page) ---------- */
@@ -17,7 +18,12 @@
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  
+  /* Dark mode colours, used when the viewer's device is in dark mode */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181f; --text: #e6eaf0; --muted: #9aa7b8;
+      --accent: #6aa3ff; --box: #1e2530; --line: #323c4b;
+    }
   }
   :root[data-theme="dark"] {
     --bg: #14181f; --text: #e6eaf0; --muted: #9aa7b8;
@@ -65,8 +71,9 @@
 
   /* ---------- 4. IMAGES ---------- */
   figure { 
+    margin: 1.6em 0;
     text-align: center;
-    margin: 1.6em 0; }
+   }
   img {
     max-width: 100%;   /* never wider than the screen */
     height: auto;
@@ -115,10 +122,8 @@
 
 <p>In the <strong>1940s</strong>, <strong>Arthur</strong> worked in a massive computer room filled with humming, room-sized machines. These early computers were powerful calculators, yet completely isolated. Whenever Arthur needed to send results from his machine to his colleague <strong>Clara</strong> in another building, he had to punch the data onto stacks of paper cards, put them in a box, and physically walk them across the street.</p>
 
-<center>
-<figure><img src="image3.jpg" alt="A stack of punched paper cards in front of an early computer"><figcaption>Punch cards: mannual transformation of data</figcaption></figure>
+<figure><img src="image3.jpg" alt="A stack of punched paper cards in front of an early computer"></figure>
 <figure><img src="image9.jpg" alt="Early modems from the 1970s and 1980s, including an internal modem card"><figcaption>Early modems: the beginning of online communication</figcaption></figure>
-</center>
 
 <h2>Connecting over telephone wires</h2>
 
@@ -276,7 +281,7 @@
 
 <p><strong>Second, it let routers combine routes.</strong> This is the part that fixed the routing table problem, shown below. Here is that idea as a picture: an ISP owns four neighboring networks.</p>
 
-<figure><img src="image4.jpg" alt="Diagram: an ISP router owning 192.24.0.0/22 and four customer networks, A to D"></figure>
+<figure><img src="image4.jpg" alt="Diagram: "><figcaption>An ISP router owning 192.24.0.0/22 and four customer networks, A to D</figcaption></figure>
 
 <p>The ISP owns one block, <strong>192.24.0.0/22</strong>, which covers every address from 192.24.0.0 to 192.24.3.255. It carves that block into four /24 networks and gives one to each customer.</p>
 
